@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!-- Age of Chile (c) 2026-2027 By ToloInks. Todos los derechos reservados. -->
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Age of Chile · By ToloInks</title>
+<meta name="description" content="Juego de estrategia en tiempo real sobre la historia de Chile. Recolecta, construye, defiéndete y avanza por 11 épocas, desde los primeros pueblos hasta un futuro tecnológico.">
+<meta name="author" content="ToloInks">
+<meta name="copyright" content="© 2026-2027 By ToloInks. Todos los derechos reservados.">
+<link rel="canonical" href="https://tolo-inks.github.io/Age-of-Chile/">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icono.png">
+<meta name="theme-color" content="#10232f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Age of Chile">
+<meta property="og:title" content="Age of Chile · By ToloInks">
+<meta property="og:description" content="Juego de estrategia en tiempo real sobre la historia de Chile. Recolecta, construye, defiéndete y avanza por 11 épocas, desde los primeros pueblos hasta un futuro tecnológico.">
+<meta property="og:url" content="https://tolo-inks.github.io/Age-of-Chile/">
+<meta property="og:image" content="https://tolo-inks.github.io/Age-of-Chile/img/portada.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Logo de Age of Chile, By ToloInks">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="estilo.css?v=a01b40ab">
+</head>
+<body class="en-menu">
+<canvas id="juego"></canvas>
+<header id="barra" class="hud">
+<div id="recursos"></div>
+<button id="epoca" title="Leer la ficha de esta época"><strong></strong><span></span></button>
+<div id="controles">
+<span id="reloj"></span>
+<button data-c="velocidad" title="Cambiar velocidad (V)">1×</button>
+<button data-c="pausa" title="Pausar (Espacio)">Pausa</button>
+<button data-c="cronica" title="Abrir la crónica (C)">Crónica</button>
+<button data-c="personajes" title="Personajes históricos (P)">Personajes</button>
+<button type="button" class="completa" title="Pantalla completa (X)" aria-label="Pantalla completa" hidden><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="abre" d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/><path class="cierra" d="M6 2v4H2M14 6h-4V2M10 14v-4h4M2 10h4v4"/></svg></button>
+<button data-c="menu" title="Abrir el menú (Esc)">Menú</button>
+</div>
+</header>
+<div id="cuenta" class="hud" hidden></div>
+<div id="avisos" class="hud" aria-live="polite"></div>
+<aside id="objetivos" class="hud" hidden></aside>
+<aside id="hito" class="hud" hidden></aside>
+<button id="ociosos" class="hud" title="Clic: ir al siguiente. Mayúsculas + clic: elegirlos a todos."></button>
+<footer id="panel" class="hud">
+<div id="acciones"></div>
+<div id="seleccion"></div>
+<div id="mapa"><canvas id="mini" width="400" height="200"></canvas></div>
+</footer>
+<div id="ayudita" class="hud" hidden></div>
+<main id="menu">
+<h1 class="logo"><img src="img/logo.svg" alt="Age of Chile, By ToloInks" width="1082" height="640"></h1>
+<form id="nueva">
+<fieldset id="op-lado"><legend>¿Dónde comienza tu comunidad?</legend></fieldset>
+<fieldset id="op-dif"><legend>Dificultad</legend></fieldset>
+<fieldset id="op-tam"><legend>Tamaño del mapa</legend></fieldset>
+<fieldset id="op-riq"><legend>Recursos</legend></fieldset>
+<details class="mas"><summary>Tipo de mapa y rivales</summary>
+<fieldset id="op-mapa"><legend>Mapa</legend></fieldset>
+<fieldset id="op-modo"><legend>Comunidades</legend></fieldset>
+</details>
+<div class="fila">
+<button class="principal" type="submit">Comenzar partida</button>
+<button type="button" id="continuar" hidden>Continuar la guardada</button>
+<button type="button" id="campana">Campaña histórica</button>
+<button type="button" id="galeria">Personajes</button>
+<button type="button" id="como">Cómo jugar</button>
+<button type="button" class="completa" title="Tecla X" hidden>Pantalla completa</button>
+</div>
+</form>
+<p class="derechos">© 2026-2027 By ToloInks. Todos los derechos reservados.</p>
+</main>
+<dialog id="modal"></dialog>
+<noscript>Este juego necesita JavaScript.</noscript>
+<script>
+if (location.protocol === 'file:') document.getElementById('menu').innerHTML = '<h1 class="logo"><img src="img/logo.svg" alt="Age of Chile, By ToloInks"></h1><p class="nota">El navegador no permite abrir el juego directamente como archivo. Juégalo en <a href="https://tolo-inks.github.io/Age-of-Chile/">tolo-inks.github.io/Age-of-Chile</a>.</p>';
+</script>
+<script type="module" src="juego.js?v=a01b40ab"></script>
+</body>
+</html>
